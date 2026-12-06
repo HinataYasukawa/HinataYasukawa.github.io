@@ -1,0 +1,38 @@
+name: PRのタイトルと本文を自動設定（dev → main）
+
+# dev → main の PR が作成・再オープン・更新（push）されるたびに、
+# タイトルを「YYYY-MM-DD dev→main（n件）」、本文を含まれるコミットの一覧に書き換える。
+# ※本文は毎回まるごと上書きされる。
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  update:
+    if: github.head_ref == 'dev'
+    runs-on: ubuntu-latest
+    steps:
+      - name: タイトルと本文を更新
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          CREATED_AT: ${{ github.event.pull_request.created_at }}
+        run: |
+          # 日付は PR を作成した日（日本時間）
+          date=$(TZ=Asia/Tokyo date -d "$CREATED_AT" +%Y-%m-%d)
+
+          commits=$(gh pr view "$PR" -R "$REPO" --json commits \
+            --jq '.commits[] | "- \(.oid[0:7]) \(.messageHeadline)"')
+          count=$(printf '%s\n' "$commits" | grep -c .)
+
+          body=$(printf '## 含まれるコミット\n\n%s\n' "$commits")
+
+          gh pr edit "$PR" -R "$REPO" \
+            --title "$date dev→main（${count}件）" \
+            --body "$body"
