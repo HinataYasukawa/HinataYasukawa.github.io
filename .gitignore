@@ -1,0 +1,25 @@
+# --- Claude Code(個人用) ---
+CLAUDE.local.md
+.claude/settings.local.json
+
+# --- 秘密情報 ---
+.env
+.env.*
+
+# --- OS が勝手に作るファイル ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*:Zone.Identifier
+
+# --- エディタ ---
+.vscode/
+.idea/
+*.swp
+
+# --- 将来ツールを入れたとき用 ---
+node_modules/
+.venv/
+dist/
+_site/
+*.log
