@@ -4,16 +4,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Personal portfolio site (やまいポートフォリオ) hosted on GitHub Pages as a user site (`HinataYasukawa.github.io`). Plain static HTML + CSS — no build step, package manager, framework, linter, or tests. All site content is written in Japanese; keep new copy in Japanese.
+Personal portfolio site (やまいポートフォリオ) hosted on GitHub Pages as a user site (`HinataYasukawa.github.io`). Built with Next.js (App Router, TypeScript) and exported as static HTML (`output: "export"`). All site content is written in Japanese; keep new copy in Japanese.
 
 ## Development
 
-- Preview locally by opening `index.html` in a browser, or serve the directory: `python3 -m http.server`.
-- Deployment is by GitHub Pages from `main`. Work happens on `dev`; open PRs into `main`.
+- Requires Node.js (version in `.nvmrc`). `npm install` → `npm run dev` (http://localhost:3000).
+- `npm run build` writes the static site to `out/`; `npm run start` serves `out/` for checking the export. `npm run lint` runs ESLint. No tests.
+- Deployment: `.github/workflows/deploy.yml` builds and deploys `out/` to GitHub Pages on push to `main` (Pages source must be set to "GitHub Actions"). Work happens on `dev`; open PRs into `main`.
 
 ## Structure
 
-- `index.html` (ホーム), `introduction.html` (自己紹介), `product.html` (作成プロダクト) are full standalone pages that each duplicate the same `<header>`/`<nav>` and `<footer>` markup. When adding a page or changing navigation/footer, update the copy in **every** page.
-- `website01.css` is the single shared stylesheet. Layout relies on `#wrapper` (flex column for a sticky footer), `#content` (centered, max 800px), `.navbar`, and `#footer-bar` — new pages should use the same wrapper/IDs.
-- `product.html` lists projects as `<article>` blocks (h3 + description + optional screenshot image stored in the repo root, e.g. `Qdog.png`, `inPreai.png`).
-- `404.html` uses Jekyll front matter (`permalink: /404.html`) so GitHub Pages serves it as the custom 404; it is intentionally a bare fragment without the shared layout.
+- `src/app/` — routes only. `layout.tsx` holds the shared `<Header>`/`<Footer>` and the title template (`%s | やまいポートフォリオ`); each `page.tsx` sets its own `metadata.title`. Routes: `/` (ホーム), `/about/` (自己紹介), `/projects/` (作成プロダクト). `not-found.tsx` becomes `404.html` in the export.
+- `src/components/` — UI components grouped by area (`layout/`, `projects/`), each with a colocated CSS Module.
+- `src/data/` — site content as typed data. Edit these to change content: `site.ts` (title, nav items, social links), `profile.ts` (skills, affiliations), `projects.ts` (project list). Adding a nav item to `navItems` requires a matching `src/app/<route>/page.tsx`.
+- `src/app/globals.css` — global styles and CSS variables (`--color-primary` etc.); `#wrapper` gives the sticky-footer flex layout, `#content` the centered 800px column.
+- `public/` — static assets served from the site root (`public/images/...` → `/images/...`). `public/.nojekyll` stops GitHub Pages from running Jekyll (which would hide `_next/`).
+- Static export constraints: no API routes, server actions, middleware, or runtime data fetching; `next/image` runs with `images.unoptimized`. Internal links use trailing slashes (`trailingSlash: true`).
