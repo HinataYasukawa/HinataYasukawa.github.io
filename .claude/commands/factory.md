@@ -10,7 +10,7 @@ allowed-tools: Bash(gh:*), Bash(git:*), Bash(npm:*), Bash(npx:*), Read, Edit, Wr
 ## 0. 事前チェック
 
 1. `gh auth status` が成功すること。失敗したら「gh が未認証」と報告して終了。
-2. `git status --porcelain` が空であること。空でなければ「作業ツリーに未コミットの変更がある」と報告して終了（人間の作業を壊さないため、stash や reset はしない）。
+2. `git status --porcelain --untracked-files=no` が空であること。空でなければ「作業ツリーに未コミットの変更がある」と報告して終了（人間の作業を壊さないため、stash や reset はしない）。未追跡ファイルは見ない（sandbox が置く `.bashrc` などの空ファイルが未追跡として出るため）。そのため、コミットするときは `git add -A` を使わず、変更したファイルを名前で指定する。
 3. `git fetch origin --prune && git switch dev && git pull --ff-only origin dev`
 4. ラベルを用意する（既にあれば何も起きない）。
 
