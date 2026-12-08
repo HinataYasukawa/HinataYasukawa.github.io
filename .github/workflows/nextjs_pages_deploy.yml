@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: nextjs_pages_deploy
 
 on:
   push:
@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  nextjs_build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,8 +29,8 @@ jobs:
         with:
           path: ./out
 
-  deploy:
-    needs: build
+  github_pages_deploy:
+    needs: nextjs_build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
