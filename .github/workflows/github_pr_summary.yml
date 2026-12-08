@@ -1,4 +1,6 @@
-name: PRのタイトルと本文を自動設定（dev → main）
+name: github_pr_summary
+
+# PRのタイトルと本文を自動設定（dev → main）
 
 # dev → main の PR が作成・再オープン・更新（push）されるたびに、
 # タイトルを「YYYY-MM-DD dev→main（n件）」、本文を含まれるコミットの一覧に書き換える。
@@ -13,7 +15,7 @@ permissions:
   pull-requests: write
 
 jobs:
-  update:
+  github_pr_summary_update:
     if: github.head_ref == 'dev'
     runs-on: ubuntu-latest
     steps:

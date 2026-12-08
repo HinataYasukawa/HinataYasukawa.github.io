@@ -14,7 +14,7 @@ npm run build   # out/ に静的サイトを出力
 
 ```
 .
-├── .github/workflows/deploy.yml  # main への push で GitHub Pages にデプロイ
+├── .github/workflows/            # CI・デプロイ・PR自動設定（名前は「技術_用途」）
 ├── public/                       # 画像などの静的ファイル（サイトのルートに配置される）
 │   └── images/
 ├── src/

@@ -1,0 +1,41 @@
+name: typescript_ci
+
+# PR ごとに lint と build を実行する品質チェック（Claude は動かないので無料）。
+# ソフトウェアファクトリーの自動マージは、ここの2つのジョブの合格を条件にする。
+
+on:
+  pull_request:
+    branches: [dev, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: typescript_ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  typescript_lint_check:
+    name: typescript_lint_check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+
+  nextjs_build_check:
+    name: nextjs_build_check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build

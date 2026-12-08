@@ -10,7 +10,7 @@ Personal portfolio site (やまいポートフォリオ) hosted on GitHub Pages 
 
 - Requires Node.js (version in `.nvmrc`). `npm install` → `npm run dev` (http://localhost:3000).
 - `npm run build` writes the static site to `out/`; `npm run start` serves `out/` for checking the export. `npm run lint` runs ESLint. No tests.
-- Deployment: `.github/workflows/deploy.yml` builds and deploys `out/` to GitHub Pages on push to `main` (Pages source must be set to "GitHub Actions"). Work happens on `dev`; open PRs into `main`.
+- Deployment: `.github/workflows/nextjs_pages_deploy.yml` builds and deploys `out/` to GitHub Pages on push to `main` (Pages source must be set to "GitHub Actions"). Work happens on `dev`; open PRs into `main`.
 
 ## Structure
 
