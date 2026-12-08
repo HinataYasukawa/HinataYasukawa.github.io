@@ -16,7 +16,7 @@ allowed-tools: Bash(gh:*), Bash(git:*), Bash(npm:*), Bash(npx:*), Read, Edit, Wr
 2. 着手を記録する。
    - `gh issue edit $ARGUMENTS --add-label factory:in-progress`
 3. ブランチを作る。
-   - 作業ツリーがクリーンであることを確認する（`git status --porcelain` が空）。
+   - 作業ツリーがクリーンであることを確認する（`git status --porcelain --untracked-files=no` が空）。
    - `git fetch origin && git switch dev && git pull --ff-only origin dev`
    - `git switch -c feature/$ARGUMENTS-<英語のケバブケース要約>`
    - 同名ブランチがリモートに既にある場合は、それを `git switch` して続きから作業する。
@@ -29,6 +29,7 @@ allowed-tools: Bash(gh:*), Bash(git:*), Bash(npm:*), Bash(npx:*), Read, Edit, Wr
    - `npm run lint` と `npm run build` の両方が成功するまで修正する。3回修正しても通らなければ On failure。
 6. コミットして push する。
    - CLAUDE.md のコミット規約に従う（`<type>: <日本語の要約>` ＋ Co-Authored-By）。
+   - `git add -A` は使わず、変更したファイルを名前で指定して add する（sandbox が置く空ファイルを巻き込まないため）。
    - `git push -u origin HEAD`
 7. PR を作る（向き先は dev）。
 
