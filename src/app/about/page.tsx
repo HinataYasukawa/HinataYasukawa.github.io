@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ProfileIcon } from "@/components/about/ProfileIcon";
 import { affiliations } from "@/data/profile";
 
 export const metadata: Metadata = {
@@ -9,6 +10,7 @@ export default function AboutPage() {
   return (
     <>
       <h2>自己紹介</h2>
+      <ProfileIcon />
       <p>
         安川陽大です。静岡大学情報学部情報科学科の学生です。
         <br />
