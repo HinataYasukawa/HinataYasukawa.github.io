@@ -2,8 +2,7 @@
   margin-bottom: 96px;
 }
 
-.title,
-.visibleTitle {
+.title {
   position: sticky;
   top: var(--header-height);
   z-index: 10;
@@ -16,26 +15,12 @@
   letter-spacing: 0.15em;
 }
 
-/* PC：左カラムのナビがあるので見出しは画面外へ（読み上げ用に残す） */
 @media (min-width: 1024px) {
   .section {
     margin-bottom: 120px;
   }
 
   .title {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-}
-
-@media (min-width: 1024px) {
-  .visibleTitle {
     position: static;
     margin: 0 0 32px;
     padding: 0;

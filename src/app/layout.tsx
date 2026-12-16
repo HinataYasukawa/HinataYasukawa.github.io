@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/layout/Footer";
-import { SiteShell } from "@/components/layout/SiteShell";
+import { Header } from "@/components/layout/Header";
 import { Spotlight } from "@/components/layout/Spotlight";
 import { site } from "@/data/site";
 import "./globals.css";
@@ -18,10 +18,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="ja">
       <body>
         <Spotlight />
-        <SiteShell>
+        <Header />
+        <div id="wrapper">
           <main>{children}</main>
           <Footer />
-        </SiteShell>
+        </div>
       </body>
     </html>
   );

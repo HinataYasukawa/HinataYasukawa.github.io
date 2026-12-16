@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AboutContent } from "@/components/about/AboutContent";
+import { Hero } from "@/components/home/Hero";
 import { Section } from "@/components/home/Section";
 import { SkillList } from "@/components/home/SkillList";
 import { ProjectCard } from "@/components/projects/ProjectCard";
@@ -13,6 +14,8 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
+      <Hero />
+
       <Section id="about" title="自己紹介">
         <AboutContent />
       </Section>

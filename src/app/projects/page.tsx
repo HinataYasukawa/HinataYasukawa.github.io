@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <Section showTitle title="作成プロダクト">
+    <Section title="作成プロダクト">
       {projects.map((project) => (
         <ProjectCard key={project.slug} project={project} />
       ))}
