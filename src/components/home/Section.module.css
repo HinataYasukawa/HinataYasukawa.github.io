@@ -1,12 +1,11 @@
 .section {
   margin-bottom: 96px;
-  scroll-margin-top: 64px;
 }
 
 .title,
 .visibleTitle {
   position: sticky;
-  top: 0;
+  top: var(--header-height);
   z-index: 10;
   margin: 0 -24px 24px;
   padding: 16px 24px;
@@ -20,8 +19,7 @@
 /* PC：左カラムのナビがあるので見出しは画面外へ（読み上げ用に残す） */
 @media (min-width: 1024px) {
   .section {
-    margin-bottom: 144px;
-    scroll-margin-top: 96px;
+    margin-bottom: 120px;
   }
 
   .title {

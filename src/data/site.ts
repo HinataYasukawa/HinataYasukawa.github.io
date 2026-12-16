@@ -8,11 +8,18 @@ export const site = {
   tagline: "将来はシステム開発の仕事に従事し、いつか自分のゲームを開発することが夢です。",
 };
 
+/** ヘッダーのページリンク。追加するときは対応する src/app/<route>/page.tsx も作る */
+export const navItems = [
+  { href: "/", label: "ホーム" },
+  { href: "/about/", label: "自己紹介" },
+  { href: "/projects/", label: "作成プロダクト" },
+] as const;
+
 /**
- * サイドバーのナビ。ホーム（/）のセクション id へのリンク。
+ * サイドバーのセクションナビ。ホーム（/）のセクション id へのリンク。
  * ホーム以外のページから押した場合はホームの該当セクションへ移動する。
  */
-export const navItems = [
+export const sectionItems = [
   { id: "about", label: "自己紹介" },
   { id: "skills", label: "スキル" },
   { id: "activity", label: "最近の活動" },
