@@ -18,12 +18,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="ja">
       <body>
         <Spotlight />
+        <Header />
         <div id="wrapper">
-          <Header />
-          <div id="main">
-            <main>{children}</main>
-            <Footer />
-          </div>
+          <main>{children}</main>
+          <Footer />
         </div>
       </body>
     </html>

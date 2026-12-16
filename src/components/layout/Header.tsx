@@ -2,83 +2,76 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { navItems, site, socialLinks } from "@/data/site";
+import { useEffect, useRef, useState } from "react";
+import { navItems, site } from "@/data/site";
 import styles from "./Header.module.css";
 
-/** ホームで画面内に表示されているセクションの id を返す */
-function useActiveSection(enabled: boolean) {
-  const [active, setActive] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!enabled) return;
-    const sections = navItems
-      .map((item) => document.getElementById(item.id))
-      .filter((el): el is HTMLElement => el !== null);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting);
-        if (visible.length > 0) setActive(visible[0].target.id);
-      },
-      // 画面の上から 30%〜50% の帯に入ったセクションを「表示中」とみなす
-      { rootMargin: "-30% 0px -50% 0px" },
-    );
-    sections.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [enabled]);
-
-  return enabled ? active : null;
-}
-
 export function Header() {
-  const isHome = usePathname() === "/";
-  const active = useActiveSection(isHome);
+  const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const [prevPathname, setPrevPathname] = useState(pathname);
+
+  // ページを移動したらスマホのメニューを閉じる
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setMenuOpen(false);
+  }
+
+  // メニューを開いている間は Esc キーや外側のタップで閉じられるようにする
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    // メニューとボタン以外をタップしたら閉じる
+    const onPointerDown = (e: PointerEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [menuOpen]);
 
   return (
-    <header className={styles.header}>
-      <div>
-        <h1 className={styles.name}>
-          <Link href="/">{site.name}</Link>
-        </h1>
-        <p className={styles.role}>{site.role}</p>
-        <p className={styles.tagline}>{site.tagline}</p>
+    <header ref={headerRef} className={styles.header}>
+      <div className={styles.inner}>
+        <Link href="/" className={styles.title}>
+          {site.title}
+        </Link>
 
-        {!isHome && (
-          <p className={styles.back}>
-            <Link href="/">
-              <span aria-hidden="true">←</span> ホームへ戻る
-            </Link>
-          </p>
-        )}
+        <button
+          type="button"
+          className={styles.menuButton}
+          aria-expanded={menuOpen}
+          aria-controls="main-nav"
+          aria-label={menuOpen ? "メニューを閉じる" : "メニューを開く"}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span className={styles.menuIcon} aria-hidden="true" />
+        </button>
 
-        <nav className={styles.nav} aria-label="ページ内ナビゲーション">
+        {/* PC ではヘッダー右に横並び、スマホではボタンで開くドロップダウン */}
+        <nav id="main-nav" className={styles.nav} data-open={menuOpen} aria-label="メインナビゲーション">
           <ul>
             {navItems.map((item) => (
-              <li key={item.id}>
+              <li key={item.href}>
                 <Link
-                  href={`/#${item.id}`}
+                  href={item.href}
                   className={styles.navLink}
-                  aria-current={active === item.id ? "location" : undefined}
+                  aria-current={pathname === item.href ? "page" : undefined}
+                  onClick={() => setMenuOpen(false)}
                 >
-                  <span className={styles.navIndicator} aria-hidden="true" />
-                  <span>{item.label}</span>
+                  {item.label}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
       </div>
-
-      <ul className={styles.social} aria-label="SNS">
-        {socialLinks.map((link) => (
-          <li key={link.href}>
-            <a href={link.href} target="_blank" rel="noopener noreferrer">
-              {link.label} <span aria-hidden="true">↗</span>
-            </a>
-          </li>
-        ))}
-      </ul>
     </header>
   );
 }

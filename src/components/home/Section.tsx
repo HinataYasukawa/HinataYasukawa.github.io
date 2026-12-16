@@ -1,23 +1,23 @@
 import styles from "./Section.module.css";
 
-/** ホームの1セクション。スマホでは見出しが上部に固定される */
+/** ページの1セクション。スマホでは見出しがヘッダーの下に固定される */
 export function Section({
   id,
   title,
-  showTitle = false,
+  as: Heading = "h2",
   children,
 }: {
   id?: string;
   title: string;
-  /** PC でも見出しを表示する（左カラムにナビがないホーム以外のページ用） */
-  showTitle?: boolean;
+  /** 見出しのレベル。ホーム以外のページではページタイトルとして h1 を使う */
+  as?: "h1" | "h2";
   children: React.ReactNode;
 }) {
   return (
     <section id={id} className={styles.section} aria-labelledby={id && `${id}-title`}>
-      <h2 id={id && `${id}-title`} className={showTitle ? styles.visibleTitle : styles.title}>
+      <Heading id={id && `${id}-title`} className={styles.title}>
         {title}
-      </h2>
+      </Heading>
       {children}
     </section>
   );
