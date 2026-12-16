@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
-import { Fragment } from "react";
-import { skills } from "@/data/profile";
-import { socialLinks } from "@/data/site";
+import Link from "next/link";
+import { AboutContent } from "@/components/about/AboutContent";
+import { Section } from "@/components/home/Section";
+import { SkillList } from "@/components/home/SkillList";
+import { ProjectCard } from "@/components/projects/ProjectCard";
+import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "ホーム",
@@ -10,40 +13,31 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <h2>ようこそ！</h2>
-      <p>
-        静岡大学情報学部三年の安川陽大です。本ページは私のポートフォリオとして作成しました。
-        <br />
-        よろしくお願いいたします。
-      </p>
+      <Section id="about" title="自己紹介">
+        <AboutContent />
+      </Section>
 
-      <h2>スキルセット</h2>
-      <ul>
-        {skills.map((skill) => (
-          <li key={skill.category}>
-            {skill.category}：{skill.items.join(", ")}
-          </li>
+      <Section id="skills" title="スキル">
+        <SkillList />
+      </Section>
+
+      <Section id="activity" title="最近の活動">
+        <p>
+          現在、Q-dog適性テストアプリを開発しています。
+          GoとReactを使用し、バックエンドとフロントエンドの連携を学んでいます。
+        </p>
+      </Section>
+
+      <Section id="projects" title="作成プロダクト">
+        {projects.map((project) => (
+          <ProjectCard key={project.slug} project={project} />
         ))}
-      </ul>
-
-      <h2>最近の活動</h2>
-      <p>
-        現在、Q-dog適性テストアプリを開発。
-        <br />
-        GoとReactを使用し、バックエンドとフロントエンドの連携を学んでいます。
-      </p>
-
-      <h2>連絡先・SNS</h2>
-      <p>
-        {socialLinks.map((link, i) => (
-          <Fragment key={link.href}>
-            {i > 0 && " | "}
-            <a href={link.href} target="_blank" rel="noopener noreferrer">
-              {link.label}
-            </a>
-          </Fragment>
-        ))}
-      </p>
+        <p>
+          <Link href="/projects/" className="arrowLink">
+            作成プロダクトの一覧を見る <span aria-hidden="true">→</span>
+          </Link>
+        </p>
+      </Section>
     </>
   );
 }

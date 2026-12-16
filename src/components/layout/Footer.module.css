@@ -1,6 +1,5 @@
 .footer {
-  text-align: center;
-  padding: 10px;
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  max-width: 28rem;
+  padding: 48px 0 0;
+  font-size: 0.8rem;
 }

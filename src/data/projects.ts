@@ -3,6 +3,8 @@ export type Project = {
   title: string;
   /** 1要素 = 1段落の行 */
   description: string[];
+  /** 使用技術（カード下部にタグとして表示） */
+  tags?: string[];
   image?: {
     src: string;
     alt: string;
@@ -15,7 +17,8 @@ export const projects: Project[] = [
   {
     slug: "qdog",
     title: "Q-dog適性検査練習アプリ",
-    description: ["GoとReactを使って開発したアプリです。以下はアプリ画面のスクリーンショットです。"],
+    description: ["GoとReactを使って開発した、Q-dog適性検査の練習ができるWebアプリです。"],
+    tags: ["Go", "React"],
     image: {
       src: "/images/projects/qdog.png",
       alt: "Q-dogアプリのスクリーンショット",
@@ -29,8 +32,8 @@ export const projects: Project[] = [
     description: [
       "大学２年生のころから講義の合間に作成しているアプリケーションです。",
       "バックエンド部分はほぼ完成しており、フロントエンド部分に取り掛かっています。",
-      "以下はプロダクトの構成です。",
     ],
+    tags: ["AI"],
     image: {
       src: "/images/projects/inpreai.png",
       alt: "プレゼンテーション解析アプリの構成",
@@ -41,6 +44,7 @@ export const projects: Project[] = [
   {
     slug: "blog",
     title: "ブログサイト",
-    description: ["HTMLとCSSで作った簡易的な自分のブログです"],
+    description: ["HTMLとCSSで作った簡易的な自分のブログです。"],
+    tags: ["HTML", "CSS"],
   },
 ];

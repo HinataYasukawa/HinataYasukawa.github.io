@@ -1,9 +1,93 @@
+.card {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  margin: 0 -24px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
 .card + .card {
-  margin-top: 2rem;
+  margin-top: 16px;
+}
+
+/* 画像はスマホでは本文の下、PC では左側にサムネイルとして並べる */
+@media (min-width: 640px) {
+  .card {
+    grid-template-columns: 200px 1fr;
+    gap: 24px;
+  }
+
+  .image {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .body {
+    grid-column: 2;
+  }
+
+  .card:not(:has(.image)) .body {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--color-border);
+    background: var(--color-surface-hover);
+    box-shadow: inset 0 1px 0 0 var(--color-border);
+    transform: translateY(-2px);
+  }
+
+  .card:hover .title {
+    color: var(--color-primary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  transition: color 0.2s;
+}
+
+.description {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 .image {
   width: 100%;
-  max-width: 600px;
   height: auto;
+  border: 2px solid var(--color-border);
+  border-radius: 6px;
 }

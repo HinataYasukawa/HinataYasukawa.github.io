@@ -5,6 +5,8 @@ export function Footer() {
   return (
     <footer className={styles.footer}>
       <p>
+        Next.js で作成し、GitHub Pages で公開しています。
+        <br />
         &copy; {site.copyrightYear} {site.title}
       </p>
     </footer>

@@ -9,7 +9,7 @@ export function ProfileIcon() {
       alt="安川陽大のプロフィールアイコン"
       width={400}
       height={400}
-      sizes="160px"
+      sizes="120px"
       priority
     />
   );
