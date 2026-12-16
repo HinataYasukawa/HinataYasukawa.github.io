@@ -1,30 +1,129 @@
+/*
+ * 配色はダーク基調。OS がライトモードの場合はライト配色に切り替える。
+ * 色はすべて CSS 変数で指定し、コンポーネント側では変数だけを参照する。
+ */
 :root {
-  --color-primary: navy;
-  --color-on-primary: white;
-  --content-max-width: 800px;
+  color-scheme: dark;
+  --color-bg: #0b1220;
+  --color-surface: rgba(148, 163, 184, 0.06);
+  --color-surface-hover: rgba(148, 163, 184, 0.1);
+  --color-border: rgba(148, 163, 184, 0.16);
+  --color-text: #94a3b8;
+  --color-heading: #e2e8f0;
+  --color-primary: #5eead4;
+  --color-primary-soft: rgba(45, 212, 191, 0.12);
+  --color-spotlight: rgba(29, 78, 216, 0.15);
+  --content-max-width: 1200px;
+  --radius: 10px;
+  --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo,
+    system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-html,
-body {
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  font-family: Arial, sans-serif;
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --color-bg: #f8fafc;
+    --color-surface: rgba(15, 23, 42, 0.03);
+    --color-surface-hover: rgba(15, 23, 42, 0.05);
+    --color-border: rgba(15, 23, 42, 0.12);
+    --color-text: #475569;
+    --color-heading: #0f172a;
+    --color-primary: #0f766e;
+    --color-primary-soft: rgba(15, 118, 110, 0.1);
+    --color-spotlight: rgba(59, 130, 246, 0.08);
+  }
 }
 
-#wrapper {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
-
-#content {
-  flex: 1;
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  width: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--color-heading);
+  line-height: 1.3;
+}
+
+a {
+  color: var(--color-heading);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--color-primary);
+}
+
+::selection {
+  background: var(--color-primary);
+  color: var(--color-bg);
+}
+
+/* PC：左カラム（ヘッダー）を固定し、右カラム（本文）をスクロールする */
+#wrapper {
+  position: relative;
   max-width: var(--content-max-width);
-  margin: 30px auto;
-  padding: 20px;
-  background: white;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+#main {
+  padding-top: 48px;
+}
+
+@media (min-width: 1024px) {
+  #wrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 64px;
+    padding: 0 48px;
+  }
+
+  #main {
+    width: 52%;
+    padding: 96px 0;
+  }
+}
+
+/* 「〜を見る →」形式のリンク */
+.arrowLink {
+  display: inline-flex;
+  gap: 6px;
+  margin-top: 24px;
+  font-weight: 600;
+}
+
+.arrowLink span {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.arrowLink:hover span,
+.arrowLink:focus-visible span {
+  transform: translateX(4px);
 }

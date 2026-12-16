@@ -1,9 +1,7 @@
 .icon {
   display: block;
-  width: 160px;
-  max-width: 40vw;
+  width: 120px;
   height: auto;
-  margin: 0 auto 20px;
   border-radius: 50%;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+  border: 2px solid var(--color-border);
 }

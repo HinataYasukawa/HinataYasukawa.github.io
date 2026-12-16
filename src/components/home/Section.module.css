@@ -1,0 +1,49 @@
+.section {
+  margin-bottom: 96px;
+  scroll-margin-top: 64px;
+}
+
+.title,
+.visibleTitle {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin: 0 -24px 24px;
+  padding: 16px 24px;
+  background: color-mix(in srgb, var(--color-bg) 75%, transparent);
+  backdrop-filter: blur(8px);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+/* PC：左カラムのナビがあるので見出しは画面外へ（読み上げ用に残す） */
+@media (min-width: 1024px) {
+  .section {
+    margin-bottom: 144px;
+    scroll-margin-top: 96px;
+  }
+
+  .title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1024px) {
+  .visibleTitle {
+    position: static;
+    margin: 0 0 32px;
+    padding: 0;
+    background: none;
+    backdrop-filter: none;
+    font-size: 1.5rem;
+    letter-spacing: 0.05em;
+  }
+}
