@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <Section title="自己紹介">
+    <Section as="h1" title="自己紹介">
       <AboutContent />
     </Section>
   );
