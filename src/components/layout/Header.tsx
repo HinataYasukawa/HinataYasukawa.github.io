@@ -74,8 +74,8 @@ export function Header() {
             </ul>
           </nav>
 
-          {/* PC ではナビの右、スマホではハンバーガーボタンの左に置く */}
-          <ThemeToggle className={styles.themeToggle} />
+          {/* 見た目の並びと Tab の順を揃えるため最後に置く（PC ではナビの右、スマホではメニューボタンの右） */}
+          <ThemeToggle />
         </div>
       </div>
     </header>
