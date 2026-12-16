@@ -1,0 +1,18 @@
+.spotlight {
+  display: none;
+}
+
+@media (min-width: 1024px) and (hover: hover) {
+  .spotlight {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      600px circle at var(--x, 50%) var(--y, 30%),
+      var(--color-spotlight),
+      transparent 80%
+    );
+  }
+}

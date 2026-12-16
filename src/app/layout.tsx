@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { Spotlight } from "@/components/layout/Spotlight";
+import { themeInitScript } from "@/components/layout/theme";
 import { site } from "@/data/site";
+import { baseOpenGraph, siteUrl } from "./shared-metadata";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -10,15 +13,31 @@ export const metadata: Metadata = {
     default: site.title,
   },
   description: site.description,
+  metadataBase: new URL(siteUrl),
+  openGraph: {
+    ...baseOpenGraph,
+    title: site.title,
+    description: site.description,
+  },
+  twitter: {
+    card: "summary",
+    title: site.title,
+    description: site.description,
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ja">
+    <html lang="ja" suppressHydrationWarning>
+      <head>
+        {/* 保存済みのテーマを描画前に適用して、読み込み時のちらつきを防ぐ */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>
+        <Spotlight />
+        <Header />
         <div id="wrapper">
-          <Header />
-          <main id="content">{children}</main>
+          <main>{children}</main>
           <Footer />
         </div>
       </body>

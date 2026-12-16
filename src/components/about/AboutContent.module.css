@@ -1,0 +1,41 @@
+.about {
+  display: grid;
+  gap: 24px;
+}
+
+@media (min-width: 640px) {
+  .about {
+    grid-template-columns: 120px 1fr;
+    align-items: start;
+  }
+}
+
+.about p {
+  margin: 0 0 16px;
+}
+
+.affiliations {
+  display: grid;
+  gap: 4px;
+  margin: 24px 0 0;
+  padding: 16px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  font-size: 0.9rem;
+}
+
+.row {
+  display: flex;
+  gap: 16px;
+}
+
+.row dt {
+  min-width: 6rem;
+  color: var(--color-heading);
+  font-weight: 600;
+}
+
+.row dd {
+  margin: 0;
+}

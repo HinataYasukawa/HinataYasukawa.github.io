@@ -1,0 +1,91 @@
+.hero {
+  padding: 24px 0 72px;
+}
+
+/* 読み込み時に上から順に少しずつ遅らせてフェードインする（CSS のみなので JS が無くても最後は必ず表示される） */
+.hero > * {
+  animation: heroFadeUp 0.6s ease-out backwards;
+}
+
+.hero > :nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.hero > :nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.hero > :nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero > * {
+    animation: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    padding: 48px 0 120px;
+  }
+}
+
+.role {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.name {
+  margin: 12px 0 0;
+  font-size: clamp(2.4rem, 7vw, 3.75rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.tagline {
+  max-width: 32rem;
+  margin: 20px 0 0;
+  font-size: 1.05rem;
+}
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.socialLink {
+  display: inline-block;
+  padding: 8px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.socialLink:hover,
+.socialLink:focus-visible {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}

@@ -26,8 +26,26 @@ npm ci
 
 ### 2. 認証を確認する
 
+ファクトリーの GitHub 操作には、このリポジトリだけに権限を絞った fine-grained token を使います（`run.sh` が `~/.config/factory/gh-token` を読んで `GH_TOKEN` に設定します。無ければ中止します）。
+
+1. GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token
+   - Repository access: `HinataYasukawa.github.io` のみ
+   - 権限: Contents / Pull requests / Issues = Read and write、Actions / Commit statuses = Read-only（Workflows は付けない）
+2. 保存する（入力は画面に出ません）
+
+   ```bash
+   mkdir -p ~/.config/factory && chmod 700 ~/.config/factory
+   read -rs GH_PAT && printf '%s' "$GH_PAT" > ~/.config/factory/gh-token && unset GH_PAT
+   chmod 600 ~/.config/factory/gh-token
+   ```
+
+対話で Claude Code を使うときも、同じトークンで起動すると sandbox の中から gh / git が使えます。
+
 ```bash
-gh auth status          # 未ログインなら gh auth login
+GH_TOKEN="$(cat ~/.config/factory/gh-token)" claude
+```
+
+```bash
 claude                  # 一度起動し、/login でサブスクリプションのアカウントでログインしていることを確認
 echo "$ANTHROPIC_API_KEY"   # 空であること（入っていると API 従量課金になる。run.sh でも外しています）
 ```
@@ -40,6 +58,8 @@ ls .factory/logs/        # ログを確認。最後の FACTORY_SUMMARY に結果
 ```
 
 ### 4. ブランチ保護（CI 合格を必須にする）
+
+ファクトリー用トークンには管理権限が無いので、この手順は普段の `gh auth login` のアカウントで実行します。
 
 ```bash
 for b in dev main; do

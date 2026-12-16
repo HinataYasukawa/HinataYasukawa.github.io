@@ -20,6 +20,17 @@ fi
 
 unset ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN
 
+# GitHub 操作には、このリポジトリだけに権限を絞った fine-grained token を使う。
+# gh も git（credential helper が gh）も GH_TOKEN を優先するので、
+# ~/.config/gh の全権トークンは使われない。
+FACTORY_GH_TOKEN_FILE="${FACTORY_GH_TOKEN_FILE:-$HOME/.config/factory/gh-token}"
+if [ ! -s "$FACTORY_GH_TOKEN_FILE" ]; then
+  echo "$(date '+%F %T') $FACTORY_GH_TOKEN_FILE が見つからないため中止します" >&2
+  exit 1
+fi
+GH_TOKEN="$(cat "$FACTORY_GH_TOKEN_FILE")"
+export GH_TOKEN
+
 # 同時に2つ動かないようにする（前回がまだ実行中ならスキップ）
 LOCK_FILE="${XDG_RUNTIME_DIR:-/tmp}/software-factory-$(basename "$REPO_DIR").lock"
 exec 9>"$LOCK_FILE"
