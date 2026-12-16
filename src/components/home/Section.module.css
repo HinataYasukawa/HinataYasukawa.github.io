@@ -3,7 +3,8 @@
   scroll-margin-top: 64px;
 }
 
-.title {
+.title,
+.visibleTitle {
   position: sticky;
   top: 0;
   z-index: 10;
@@ -32,5 +33,17 @@
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
+  }
+}
+
+@media (min-width: 1024px) {
+  .visibleTitle {
+    position: static;
+    margin: 0 0 32px;
+    padding: 0;
+    background: none;
+    backdrop-filter: none;
+    font-size: 1.5rem;
+    letter-spacing: 0.05em;
   }
 }

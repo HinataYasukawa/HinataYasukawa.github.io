@@ -39,6 +39,17 @@
   margin: 16px 0 0;
 }
 
+/* ホーム以外のページでの戻るリンク（スマホでも表示） */
+.back {
+  margin: 24px 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.back a {
+  color: var(--color-primary);
+}
+
 /* ナビは PC のみ表示（スマホは各セクションの見出しが上部に固定される） */
 .nav {
   display: none;

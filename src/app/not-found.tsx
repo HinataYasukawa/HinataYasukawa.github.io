@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <Section title="ページが見つかりません">
+    <Section showTitle title="ページが見つかりません">
       <p>
         申し訳ございません。お探しのページは存在しないか、移動した可能性があります。
         制作物は <a href="https://github.com/HinataYasukawa/">GitHub</a> にも置いてありますので、よろしければご覧ください。

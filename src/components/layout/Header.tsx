@@ -44,6 +44,14 @@ export function Header() {
         <p className={styles.role}>{site.role}</p>
         <p className={styles.tagline}>{site.tagline}</p>
 
+        {!isHome && (
+          <p className={styles.back}>
+            <Link href="/">
+              <span aria-hidden="true">←</span> ホームへ戻る
+            </Link>
+          </p>
+        )}
+
         <nav className={styles.nav} aria-label="ページ内ナビゲーション">
           <ul>
             {navItems.map((item) => (
