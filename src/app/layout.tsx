@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { Spotlight } from "@/components/layout/Spotlight";
+import { themeInitScript } from "@/components/layout/theme";
 import { site } from "@/data/site";
 import { baseOpenGraph, siteUrl } from "./shared-metadata";
 import "./globals.css";
@@ -27,7 +28,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ja">
+    <html lang="ja" suppressHydrationWarning>
+      <head>
+        {/* 保存済みのテーマを描画前に適用して、読み込み時のちらつきを防ぐ */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>
         <Spotlight />
         <Header />

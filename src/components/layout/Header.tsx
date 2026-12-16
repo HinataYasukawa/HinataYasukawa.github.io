@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { navItems, site } from "@/data/site";
 import styles from "./Header.module.css";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function Header() {
   const pathname = usePathname();
@@ -43,34 +44,39 @@ export function Header() {
           {site.title}
         </Link>
 
-        <button
-          type="button"
-          className={styles.menuButton}
-          aria-expanded={menuOpen}
-          aria-controls="main-nav"
-          aria-label={menuOpen ? "メニューを閉じる" : "メニューを開く"}
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <span className={styles.menuIcon} aria-hidden="true" />
-        </button>
+        <div className={styles.actions}>
+          <button
+            type="button"
+            className={styles.menuButton}
+            aria-expanded={menuOpen}
+            aria-controls="main-nav"
+            aria-label={menuOpen ? "メニューを閉じる" : "メニューを開く"}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span className={styles.menuIcon} aria-hidden="true" />
+          </button>
 
-        {/* PC ではヘッダー右に横並び、スマホではボタンで開くドロップダウン */}
-        <nav id="main-nav" className={styles.nav} data-open={menuOpen} aria-label="メインナビゲーション">
-          <ul>
-            {navItems.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className={styles.navLink}
-                  aria-current={pathname === item.href ? "page" : undefined}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+          {/* PC ではヘッダー右に横並び、スマホではボタンで開くドロップダウン */}
+          <nav id="main-nav" className={styles.nav} data-open={menuOpen} aria-label="メインナビゲーション">
+            <ul>
+              {navItems.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className={styles.navLink}
+                    aria-current={pathname === item.href ? "page" : undefined}
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* 見た目の並びと Tab の順を揃えるため最後に置く（PC ではナビの右、スマホではメニューボタンの右） */}
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );

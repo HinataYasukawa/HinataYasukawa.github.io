@@ -1,18 +1,20 @@
 /*
- * 配色はダーク基調。OS がライトモードの場合はライト配色に切り替える。
+ * 配色はダーク基調。ライト／ダークは color-scheme で切り替え、各色は light-dark(ライト, ダーク) で1か所に定義する。
+ * - html[data-theme] があれば閲覧者の選択（ヘッダーの切り替えボタン、localStorage に保存）に従う
+ * - 未選択なら OS の設定（prefers-color-scheme）に従う
  * 色はすべて CSS 変数で指定し、コンポーネント側では変数だけを参照する。
  */
 :root {
   color-scheme: dark;
-  --color-bg: #0b1220;
-  --color-surface: rgba(148, 163, 184, 0.06);
-  --color-surface-hover: rgba(148, 163, 184, 0.1);
-  --color-border: rgba(148, 163, 184, 0.16);
-  --color-text: #94a3b8;
-  --color-heading: #e2e8f0;
-  --color-primary: #5eead4;
-  --color-primary-soft: rgba(45, 212, 191, 0.12);
-  --color-spotlight: rgba(29, 78, 216, 0.15);
+  --color-bg: light-dark(#f8fafc, #0b1220);
+  --color-surface: light-dark(rgba(15, 23, 42, 0.03), rgba(148, 163, 184, 0.06));
+  --color-surface-hover: light-dark(rgba(15, 23, 42, 0.05), rgba(148, 163, 184, 0.1));
+  --color-border: light-dark(rgba(15, 23, 42, 0.12), rgba(148, 163, 184, 0.16));
+  --color-text: light-dark(#475569, #94a3b8);
+  --color-heading: light-dark(#0f172a, #e2e8f0);
+  --color-primary: light-dark(#0f766e, #5eead4);
+  --color-primary-soft: light-dark(rgba(15, 118, 110, 0.1), rgba(45, 212, 191, 0.12));
+  --color-spotlight: light-dark(rgba(59, 130, 246, 0.08), rgba(29, 78, 216, 0.15));
   --content-max-width: 880px;
   --header-height: 64px;
   --radius: 10px;
@@ -20,18 +22,13 @@
     system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
 @media (prefers-color-scheme: light) {
-  :root {
+  :root:not([data-theme="dark"]) {
     color-scheme: light;
-    --color-bg: #f8fafc;
-    --color-surface: rgba(15, 23, 42, 0.03);
-    --color-surface-hover: rgba(15, 23, 42, 0.05);
-    --color-border: rgba(15, 23, 42, 0.12);
-    --color-text: #475569;
-    --color-heading: #0f172a;
-    --color-primary: #0f766e;
-    --color-primary-soft: rgba(15, 118, 110, 0.1);
-    --color-spotlight: rgba(59, 130, 246, 0.08);
   }
 }
 
