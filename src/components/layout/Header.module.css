@@ -32,6 +32,20 @@
   letter-spacing: 0.05em;
 }
 
+/* ナビ・テーマ切り替え・ハンバーガーボタンを右寄せで並べる */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* スマホではハンバーガーボタンの左に表示する（PC ではナビの右） */
+@media (max-width: 1023px) {
+  .themeToggle {
+    order: -1;
+  }
+}
+
 .nav ul {
   display: flex;
   gap: 8px;
