@@ -4,6 +4,7 @@ import { Header } from "@/components/layout/Header";
 import { Spotlight } from "@/components/layout/Spotlight";
 import { themeInitScript } from "@/components/layout/theme";
 import { site } from "@/data/site";
+import { baseOpenGraph, siteUrl } from "./shared-metadata";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,6 +13,17 @@ export const metadata: Metadata = {
     default: site.title,
   },
   description: site.description,
+  metadataBase: new URL(siteUrl),
+  openGraph: {
+    ...baseOpenGraph,
+    title: site.title,
+    description: site.description,
+  },
+  twitter: {
+    card: "summary",
+    title: site.title,
+    description: site.description,
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
