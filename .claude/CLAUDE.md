@@ -23,7 +23,7 @@ Personal portfolio site (やまいポートフォリオ) hosted on GitHub Pages 
 
 ## Software factory (autonomous workflow)
 
-Claude Code CLI runs this repo autonomously via `/factory` (headless runner: `scripts/factory/run.sh`, usually from cron). The pipeline is: issue → feature branch → PR into `dev` → review → auto-merge → release PR `dev` → `main`. Commands live in `.claude/commands/` (`/factory`, `/issue`, `/implement`, `/review`, `/merge`, `/release`); the independent reviewer is `.claude/agents/reviewer.md`.
+Claude Code runs this repo autonomously via `/factory`. The main runner is the `claude_factory_run` GitHub Actions workflow (scheduled; Claude authenticates with the subscription OAuth token `CLAUDE_CODE_OAUTH_TOKEN`, git/gh use the PAT `FACTORY_GH_TOKEN` so that PRs trigger `typescript_ci`). `scripts/factory/run.sh` is a backup runner for running it locally. The pipeline is: issue → feature branch → PR into `dev` → review → auto-merge → release PR `dev` → `main`. Commands live in `.claude/commands/` (`/factory`, `/issue`, `/implement`, `/review`, `/merge`, `/release`); the independent reviewer is `.claude/agents/reviewer.md`.
 
 Conventions every step must follow:
 
