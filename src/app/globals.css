@@ -81,6 +81,25 @@ a:focus-visible {
   color: var(--color-bg);
 }
 
+/* キーボード操作用のスキップリンク。フォーカスされたときだけ表示する */
+.skipLink {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-bg);
+  color: var(--color-heading);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skipLink:focus-visible {
+  transform: none;
+}
+
 /* 本文は中央の1カラム（幅はヘッダーと揃える） */
 #wrapper {
   max-width: var(--content-max-width);
@@ -110,4 +129,9 @@ a:focus-visible {
 .arrowLink:hover span,
 .arrowLink:focus-visible span {
   transform: translateX(4px);
+}
+
+/* スキップリンクで移動したときに本文全体へフォーカス枠が出ないようにする */
+#main-content:focus {
+  outline: none;
 }
