@@ -12,9 +12,45 @@ Issue 起票 → feature/<番号>-<内容> ブランチ → dev 向け PR → re
 - 自動リリースを止めたいときは CLAUDE.md の `AUTO_RELEASE=true` を `false` に変更します。
 - 自分で書いた Issue に `factory` ラベルを付けると、ファクトリーが拾って実装します。
 
-## 初回セットアップ（1回だけ）
+## 実行方法
 
-### 1. ファクトリー専用のクローンを作る
+ふだんは **GitHub Actions**（`.github/workflows/claude_factory_run.yml`）が、日本時間の 3時・9時・15時・21時に自動で1サイクル実行します。PC の電源は不要です。Actions 画面の「claude_factory_run」→「Run workflow」で手動実行もできます。
+
+ローカルで動かす方法（下の「ローカル実行（予備）」）は、Actions が使えないときの予備です。
+
+## GitHub Actions のセットアップ（1回だけ）
+
+### 1. Claude のサブスクリプション用トークンを登録する
+
+```bash
+claude setup-token
+```
+
+表示されたトークンを、リポジトリの Settings → Secrets and variables → Actions → New repository secret で `CLAUDE_CODE_OAUTH_TOKEN` という名前で登録します。トークンはサブスクリプションに紐づく秘密情報なので、他の場所には貼らないでください。プランを変更したら発行し直してください。
+
+### 2. GitHub のアクセストークン（PAT）を登録する
+
+GitHub の Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token で、次の設定で作成します。
+
+- Repository access: Only select repositories → `HinataYasukawa.github.io`
+- Repository permissions:
+  - Contents: Read and write
+  - Issues: Read and write
+  - Pull requests: Read and write
+  - Actions: Read-only
+  - Commit statuses: Read-only
+
+作成したトークンを `FACTORY_GH_TOKEN` という名前で、1 と同じ場所に登録します。
+
+### 3. 動作確認
+
+このワークフローが main に入った後、Actions 画面から「claude_factory_run」を手動実行し、ログの最後の `FACTORY_SUMMARY` を確認します。
+
+## ローカル実行（予備）
+
+### 初回セットアップ（1回だけ）
+
+#### 1. ファクトリー専用のクローンを作る
 
 普段の作業フォルダとは別にしてください（ファクトリーはブランチを切り替えるため、作業中の変更とぶつかります）。
 
@@ -24,7 +60,7 @@ cd ~/factory/HinataYasukawa.github.io
 npm ci
 ```
 
-### 2. 認証を確認する
+#### 2. 認証を確認する
 
 ファクトリーの GitHub 操作には、このリポジトリだけに権限を絞った fine-grained token を使います（`run.sh` が `~/.config/factory/gh-token` を読んで `GH_TOKEN` に設定します。無ければ中止します）。
 
@@ -50,14 +86,14 @@ claude                  # 一度起動し、/login でサブスクリプショ�
 echo "$ANTHROPIC_API_KEY"   # 空であること（入っていると API 従量課金になる。run.sh でも外しています）
 ```
 
-### 3. 手動で1回試す
+#### 3. 手動で1回試す
 
 ```bash
 scripts/factory/run.sh
 ls .factory/logs/        # ログを確認。最後の FACTORY_SUMMARY に結果が出ます
 ```
 
-### 4. ブランチ保護（CI 合格を必須にする）
+#### 4. ブランチ保護（CI 合格を必須にする）
 
 ファクトリー用トークンには管理権限が無いので、この手順は普段の `gh auth login` のアカウントで実行します。
 
@@ -76,7 +112,7 @@ done
 
 これ以降、dev と main には直接 push できず、CI に合格した PR 経由でしか変更が入らなくなります。
 
-### 5. cron に登録する
+#### 5. cron に登録する
 
 WSL では cron が自動で起動しないことがあります。先に起動してください。
 

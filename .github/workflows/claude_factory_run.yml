@@ -1,0 +1,58 @@
+name: claude_factory_run
+
+# ソフトウェアファクトリーを GitHub Actions 上で1サイクル実行する。
+# - Claude Code はサブスクリプションの OAuth トークン（CLAUDE_CODE_OAUTH_TOKEN）で動かす → API の従量課金なし
+# - push・PR・マージは PAT（FACTORY_GH_TOKEN）で行う
+#   （標準の GITHUB_TOKEN で作った PR では typescript_ci が起動しないため）
+# - schedule は main ブランチにあるこのファイルだけが有効になる
+
+on:
+  schedule:
+    # UTC 表記。日本時間の 3時・9時・15時・21時
+    - cron: "0 0,6,12,18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: claude_factory_run
+  cancel-in-progress: false
+
+jobs:
+  claude_factory_cycle:
+    name: claude_factory_cycle
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ secrets.FACTORY_GH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+          fetch-depth: 0
+          token: ${{ secrets.FACTORY_GH_TOKEN }}
+
+      - name: git の作者情報を設定
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.FACTORY_GH_TOKEN }}
+          prompt: |
+            `.claude/commands/factory.md` を Read で読み、その手順どおりにソフトウェアファクトリーを1サイクル実行してください。
+            ルールは `.claude/CLAUDE.md` の「Software factory」に従ってください。
+            ここは GitHub Actions 上の使い捨て環境です。gh は環境変数 GH_TOKEN で認証済み、依存パッケージは npm ci 済みです。
+          claude_args: >-
+            --max-turns 300
+            --allowedTools "Read,Edit,Write,Glob,Grep,Agent,Bash(git:*),Bash(gh:*),Bash(npm:*),Bash(npx:*)"
