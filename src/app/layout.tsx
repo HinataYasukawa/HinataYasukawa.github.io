@@ -34,10 +34,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>
+        <a href="#main-content" className="skipLink">
+          本文へスキップ
+        </a>
         <Spotlight />
         <Header />
         <div id="wrapper">
-          <main>{children}</main>
+          <main id="main-content" tabIndex={-1}>{children}</main>
           <Footer />
         </div>
       </body>
