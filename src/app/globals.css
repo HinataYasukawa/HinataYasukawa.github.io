@@ -135,3 +135,67 @@ a:focus-visible {
 #main-content:focus {
   outline: none;
 }
+
+/* 印刷・PDF 保存用：操作用の UI を隠し、白地に黒文字で読みやすくする */
+@media print {
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+    --color-bg: #fff;
+    --color-surface: transparent;
+    --color-border: #ccc;
+    --color-text: #222;
+    --color-heading: #000;
+    --color-primary: #0f766e;
+  }
+
+  body {
+    background: #fff;
+    color: #222;
+    line-height: 1.6;
+  }
+
+  /* ヘッダー（テーマ切り替え含む）・スキップリンク・スポットライト演出は印刷しない */
+  header,
+  .skipLink,
+  body > div[aria-hidden="true"] {
+    display: none !important;
+  }
+
+  #wrapper {
+    max-width: none;
+    padding: 0;
+  }
+
+  /* フェードインで隠れたまま・途中のまま印刷されないようにする */
+  main *,
+  main *::before,
+  main *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  [data-reveal="hidden"] {
+    opacity: 1 !important;
+  }
+
+  /* 見出しやカードがページをまたいで分断されないようにする */
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  article,
+  li,
+  img {
+    break-inside: avoid;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
+}
