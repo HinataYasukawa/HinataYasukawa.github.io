@@ -15,6 +15,7 @@ export function Hero() {
           <li key={link.href}>
             <a href={link.href} target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
               {link.label} <span aria-hidden="true">↗</span>
+              <span className="srOnly">（新しいタブで開きます）</span>
             </a>
           </li>
         ))}
