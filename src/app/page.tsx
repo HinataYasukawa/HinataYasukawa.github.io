@@ -6,8 +6,8 @@ import { Section } from "@/components/home/Section";
 import { SkillList } from "@/components/home/SkillList";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { projects } from "@/data/projects";
-import { pageMetadata } from "@/app/shared-metadata";
-import { site } from "@/data/site";
+import { pageMetadata, siteUrl } from "@/app/shared-metadata";
+import { site, socialLinks } from "@/data/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "ホーム",
@@ -15,9 +15,33 @@ export const metadata: Metadata = pageMetadata({
   path: "/",
 });
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: site.title,
+      url: `${siteUrl}/`,
+      description: site.description,
+      inLanguage: "ja",
+    },
+    {
+      "@type": "Person",
+      name: site.name,
+      url: `${siteUrl}/`,
+      image: `${siteUrl}/images/profile-icon.jpg`,
+      sameAs: socialLinks.map((link) => link.href),
+    },
+  ],
+};
+
 export default function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <Hero />
 
       <Section id="about" title="自己紹介">
