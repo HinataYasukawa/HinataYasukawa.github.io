@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { Spotlight } from "@/components/layout/Spotlight";
@@ -24,6 +24,14 @@ export const metadata: Metadata = {
     title: site.title,
     description: site.description,
   },
+};
+
+// アドレスバーの色を globals.css の --color-bg（ライト／ダーク）に合わせる
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1220" },
+  ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
