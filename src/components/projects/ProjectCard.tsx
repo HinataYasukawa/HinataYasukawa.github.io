@@ -6,7 +6,7 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <article className={styles.card}>
       <div className={styles.body}>
-        <h3 className={styles.title}>{project.title}</h3>
+        <h2 className={styles.title}>{project.title}</h2>
         {project.description.map((line, i) => (
           <p key={i} className={styles.description}>
             {line}
