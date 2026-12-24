@@ -2,11 +2,17 @@ import Image from "next/image";
 import type { Project } from "@/data/projects";
 import styles from "./ProjectCard.module.css";
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({
+  project,
+  as: Heading = "h3",
+}: {
+  project: Project;
+  as?: "h2" | "h3";
+}) {
   return (
     <article className={styles.card}>
       <div className={styles.body}>
-        <h2 className={styles.title}>{project.title}</h2>
+        <Heading className={styles.title}>{project.title}</Heading>
         {project.description.map((line, i) => (
           <p key={i} className={styles.description}>
             {line}
