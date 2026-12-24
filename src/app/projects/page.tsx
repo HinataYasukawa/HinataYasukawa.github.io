@@ -14,7 +14,7 @@ export default function ProjectsPage() {
   return (
     <Section as="h1" title="作成プロダクト">
       {projects.map((project) => (
-        <ProjectCard key={project.slug} project={project} />
+        <ProjectCard key={project.slug} project={project} as="h2" />
       ))}
       <p>これからもいろいろなプロジェクトを追加する予定です。お楽しみに！</p>
     </Section>
