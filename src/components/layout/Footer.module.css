@@ -3,3 +3,12 @@
   padding: 48px 0 0;
   font-size: 0.8rem;
 }
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
