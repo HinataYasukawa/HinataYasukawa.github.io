@@ -5,6 +5,7 @@ import { socialLinks } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "ページが見つかりません",
+  robots: { index: false, follow: false },
 };
 
 const github = socialLinks.find((link) => link.label === "GitHub");
