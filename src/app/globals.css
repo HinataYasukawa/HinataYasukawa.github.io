@@ -49,6 +49,11 @@ html {
   }
 }
 
+::selection {
+  background: color-mix(in srgb, var(--color-primary) 30%, transparent);
+  color: var(--color-heading);
+}
+
 body {
   margin: 0;
   background: var(--color-bg);
