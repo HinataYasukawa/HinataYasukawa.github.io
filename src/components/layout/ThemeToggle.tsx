@@ -1,7 +1,7 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
-import { THEME_STORAGE_KEY } from "./theme";
+import { useEffect, useSyncExternalStore } from "react";
+import { applyThemeColor, THEME_STORAGE_KEY } from "./theme";
 import styles from "./ThemeToggle.module.css";
 
 type Theme = "light" | "dark";
@@ -38,6 +38,13 @@ type Props = {
 
 export function ThemeToggle({ className }: Props) {
   const theme = useSyncExternalStore(subscribe, getTheme, getServerTheme);
+
+  // 閲覧者がテーマを選んでいるときだけ、アドレスバーの色もそれに合わせる（未選択なら media による OS 追従のまま）
+  useEffect(() => {
+    const selected = document.documentElement.dataset.theme;
+    if (selected === "light" || selected === "dark") applyThemeColor(selected);
+  }, [theme]);
+
   const next: Theme = theme === "light" ? "dark" : "light";
 
   const toggle = () => {

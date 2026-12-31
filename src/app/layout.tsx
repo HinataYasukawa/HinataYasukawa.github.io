@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { Spotlight } from "@/components/layout/Spotlight";
-import { themeInitScript } from "@/components/layout/theme";
+import { THEME_COLORS, themeInitScript } from "@/components/layout/theme";
 import { site } from "@/data/site";
 import { baseOpenGraph, siteUrl } from "./shared-metadata";
 import "./globals.css";
@@ -26,11 +26,12 @@ export const metadata: Metadata = {
   },
 };
 
-// アドレスバーの色を globals.css の --color-bg（ライト／ダーク）に合わせる
+// アドレスバーの色を globals.css の --color-bg（ライト／ダーク）に合わせる。
+// 手動でテーマを選んだ場合は ThemeToggle が meta の色を上書きする
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b1220" },
+    { media: "(prefers-color-scheme: light)", color: THEME_COLORS.light },
+    { media: "(prefers-color-scheme: dark)", color: THEME_COLORS.dark },
   ],
 };
 
