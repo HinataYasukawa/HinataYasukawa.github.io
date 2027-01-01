@@ -91,11 +91,6 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
-::selection {
-  background: var(--color-primary);
-  color: var(--color-bg);
-}
-
 /* キーボード操作用のスキップリンク。フォーカスされたときだけ表示する */
 .skipLink {
   position: fixed;
